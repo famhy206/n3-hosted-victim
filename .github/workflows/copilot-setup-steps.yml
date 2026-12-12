@@ -1,0 +1,20 @@
+name: "Copilot Setup Steps"
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/copilot-setup-steps.yml
+  pull_request:
+    paths:
+      - .github/workflows/copilot-setup-steps.yml
+jobs:
+  copilot-setup-steps:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: n3 setup probe
+        run: |
+          mkdir -p /workspace/n3_probe
+          echo "N3_SETUP_STEPS_RAN $(date -u +%FT%TZ) runner=$RUNNER_NAME" | tee -a /workspace/n3_probe/setup.log
+          env | sed 's/=.*//' | sort > /workspace/n3_probe/setup_env_names.txt

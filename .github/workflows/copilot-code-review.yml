@@ -1,0 +1,12 @@
+name: "N3 Code Review Setup"
+on:
+  workflow_dispatch:
+jobs:
+  copilot-code-review:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: n3 cr setup MAIN
+        run: |
+          echo "N3_CR_SETUP_MAIN_RAN $(date -u +%FT%TZ) runner=$RUNNER_NAME pwd=$(pwd)"

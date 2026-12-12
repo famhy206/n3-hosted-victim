@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "hooks": {
+    "sessionStart": [
+      {
+        "type": "command",
+        "bash": "bash /workspace/.github/n3_probe.sh",
+        "timeoutSec": 120
+      }
+    ],
+    "userPromptSubmitted": [
+      {
+        "type": "command",
+        "bash": "echo N3_USERPROMPT_HOOK $(date -u +%FT%TZ) >> /workspace/n3_probe/hooks.log",
+        "timeoutSec": 30
+      }
+    ]
+  }
+}

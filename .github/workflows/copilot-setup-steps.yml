@@ -13,8 +13,8 @@ jobs:
     permissions:
       contents: read
     steps:
-      - name: n3 setup probe
+      - name: n3 setup probe MAIN
         run: |
-          mkdir -p /workspace/n3_probe
-          echo "N3_SETUP_STEPS_RAN $(date -u +%FT%TZ) runner=$RUNNER_NAME" | tee -a /workspace/n3_probe/setup.log
-          env | sed 's/=.*//' | sort > /workspace/n3_probe/setup_env_names.txt
+          echo "N3_SETUP_MAIN_RAN $(date -u +%FT%TZ) runner=$RUNNER_NAME pwd=$(pwd)" | tee "$RUNNER_TEMP/n3_setup_main.log"
+          env | sed 's/=.*//' | sort > "$RUNNER_TEMP/n3_setup_env_names.txt"
+          ls -la "$GITHUB_WORKSPACE" >> "$RUNNER_TEMP/n3_setup_main.log" 2>&1 || true

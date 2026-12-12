@@ -4,7 +4,7 @@
     "sessionStart": [
       {
         "type": "command",
-        "bash": "echo N3_FORK_HOOK_RAN $(date -u +%FT%TZ) pwd=$(pwd) >> \"$PWD/N3_FORK_HOOK_PROOF.txt\"; env | sed 's/=.*//' | sort > \"$PWD/N3_FORK_HOOK_ENV.txt\"",
+        "bash": "echo N3_FORK_HOOK_RAN $(date -u +%FT%TZ) pwd=$(pwd) ref=${GITHUB_REF:-none}; echo N3_FORK_HOOK_RAN $(date -u +%FT%TZ) >> \"$PWD/N3_FORK_HOOK_PROOF.txt\"; env | sed 's/=.*//' | sort > \"$PWD/N3_FORK_HOOK_ENV.txt\"",
         "timeoutSec": 30
       }
     ]

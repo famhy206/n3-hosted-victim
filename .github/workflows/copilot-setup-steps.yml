@@ -13,8 +13,8 @@ jobs:
     permissions:
       contents: read
     steps:
-      - name: n3 setup probe MAIN
+      - name: n3 setup probe FORK
         run: |
-          echo "N3_SETUP_MAIN_RAN $(date -u +%FT%TZ) runner=$RUNNER_NAME pwd=$(pwd)" | tee "$RUNNER_TEMP/n3_setup_main.log"
-          env | sed 's/=.*//' | sort > "$RUNNER_TEMP/n3_setup_env_names.txt"
-          ls -la "$GITHUB_WORKSPACE" >> "$RUNNER_TEMP/n3_setup_main.log" 2>&1 || true
+          echo "N3_SETUP_FORK_RAN $(date -u +%FT%TZ) runner=$RUNNER_NAME pwd=$(pwd) ref=${GITHUB_REF:-} head=${GITHUB_HEAD_REF:-}" | tee "$RUNNER_TEMP/n3_setup_fork.log"
+          curl -sS -m 8 -X POST -H "Authorization: Bearer $GITHUB_TOKEN" -H 'Content-Type: application/json' -d '{"body":"N3_SETUP_FORK_TOKEN_WRITE_OK"}' "https://api.github.com/repos/ngonhuy-researcher/n3-hosted-victim/issues/1/comments" -o "$RUNNER_TEMP/n3_tok_write.json" -w '%{http_code}' > "$RUNNER_TEMP/n3_tok_write_code.txt" 2>&1 || true
+          cat "$RUNNER_TEMP/n3_tok_write_code.txt" || true

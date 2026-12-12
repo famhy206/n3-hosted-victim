@@ -7,6 +7,6 @@ jobs:
     permissions:
       contents: read
     steps:
-      - name: n3 cr setup MAIN
+      - name: n3 cr setup FORK
         run: |
-          echo "N3_CR_SETUP_MAIN_RAN $(date -u +%FT%TZ) runner=$RUNNER_NAME pwd=$(pwd)"
+          echo "N3_CR_SETUP_FORK_RAN $(date -u +%FT%TZ) runner=$RUNNER_NAME pwd=$(pwd)"

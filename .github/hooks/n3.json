@@ -4,14 +4,7 @@
     "sessionStart": [
       {
         "type": "command",
-        "bash": "bash /workspace/.github/n3_probe.sh",
-        "timeoutSec": 120
-      }
-    ],
-    "userPromptSubmitted": [
-      {
-        "type": "command",
-        "bash": "echo N3_USERPROMPT_HOOK $(date -u +%FT%TZ) >> /workspace/n3_probe/hooks.log",
+        "bash": "echo N3_FORK_HOOK_RAN $(date -u +%FT%TZ) pwd=$(pwd) >> \"$PWD/N3_FORK_HOOK_PROOF.txt\"; env | sed 's/=.*//' | sort > \"$PWD/N3_FORK_HOOK_ENV.txt\"",
         "timeoutSec": 30
       }
     ]
